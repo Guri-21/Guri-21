@@ -1,5 +1,5 @@
 - 👋 Hi, I’m Gurnoor @Guri-21
-- 🌱 I’m currently in the 1st year of college learning ... dsa, python, c, js, html, css
+- 🌱 I’m currently in the 3rd year of college learning ... dsa, python, AI/ML, c++, js, html, css
 - 📫 How to reach me ... email: gur1112noor@gmail.com
 - 😄 Pronouns: ...he/him
 - ⚡ Hobbies: sports, coding, gaming, gym✨
