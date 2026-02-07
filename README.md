@@ -1,8 +1,8 @@
 - 👋 Hi, I’m Gurnoor @Guri-21
 - 🌱 I’m currently in the 3rd year of college learning ... dsa, python, AI/ML, c++, js, html, css
-- 📫 How to reach me ... email: gur1112noor@gmail.com
+- 📫 How to reach me ... email: itsguri21@gmail.com
 - 😄 Pronouns: ...he/him
-- ⚡ Hobbies: sports, coding, gaming, gym✨
+- ⚡ Hobbies: coding, sports, gaming, gym✨
 
 <!---
 Guri-21/Guri-21 is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
