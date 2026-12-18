@@ -3,6 +3,7 @@
 import { readFile, writeFile, mkdir, readdir, rm } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import path from "node:path";
 import sharp from "sharp";
 import * as simpleIcons from "simple-icons";
 import subsetFont from "subset-font";
@@ -492,36 +493,44 @@ function streaks() {
 /* ---------- 1. header ---------- */
 
 async function photoLevels() {
-  const { file, crop } = config.photo;
-  const N = 40;
-  const { data: px } = await sharp(fileURLToPath(new URL(file, root)))
-    .extract({ left: crop.left, top: crop.top, width: crop.size, height: crop.size })
+  // --photo=FILE swaps in another square image for a trial render, using all of it.
+  const { file, crop } = args.photo ? { file: path.resolve(args.photo), crop: null } : config.photo;
+  // Dots across the square: 40 suits a photo; finer artwork can use more (photo.grid or --grid=).
+  const N = Number(args.grid || config.photo.grid || 40);
+  let img = sharp(args.photo ? file : fileURLToPath(new URL(file, root)));
+  const { hasAlpha } = await img.metadata();
+  if (crop) img = img.extract({ left: crop.left, top: crop.top, width: crop.size, height: crop.size });
+  const { data: px } = await img
     .resize(N, N, { fit: "fill", kernel: "lanczos3" })
-    .removeAlpha()
+    .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
-  // The background becomes empty squares. It's grown inward from the photo's edges, starting at the
-  // top corners' colour and stepping only between similar neighbours, so a wall that shades from light
-  // to dark (or carries a shadow) is still found, while the face, hair and clothes stop the growth.
-  const at = (x, y) => [px[(y * N + x) * 3], px[(y * N + x) * 3 + 1], px[(y * N + x) * 3 + 2]];
-  const d3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-  const corners = [at(0, 0), at(N - 1, 0), at(0, 1), at(N - 1, 1)];
-  const bg = [0, 1, 2].map((k) => corners.reduce((s, c) => s + c[k], 0) / corners.length);
+  const at = (x, y) => [px[(y * N + x) * 4], px[(y * N + x) * 4 + 1], px[(y * N + x) * 4 + 2]];
   const isBg = new Uint8Array(N * N);
-  const queue = [];
-  for (let i = 0; i < N; i++)
-    for (const [x, y] of [[i, 0], [i, N - 1], [0, i], [N - 1, i]])
-      if (!isBg[y * N + x] && d3(at(x, y), bg) < 40) (isBg[y * N + x] = 1), queue.push([x, y]);
-  while (queue.length) {
-    const [x, y] = queue.pop();
-    for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
-      if (nx < 0 || ny < 0 || nx >= N || ny >= N || isBg[ny * N + nx]) continue;
-      const c = at(nx, ny);
-      const step = d3(c, at(x, y));
-      // A wall's shadow is still a neutral grey; skin is warm, and hair, beard and clothes are darker.
-      const lum = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-      const neutral = Math.max(...c) - Math.min(...c) < 14 && lum >= 95 && lum <= 232;
-      if ((step < 16 && d3(c, bg) < 75) || (neutral && step < 30)) (isBg[ny * N + nx] = 1), queue.push([nx, ny]);
+  // An image with transparency marks its own background: see-through pixels become empty squares.
+  if (hasAlpha) for (let i = 0; i < N * N; i++) isBg[i] = px[i * 4 + 3] < 128 ? 1 : 0;
+  // Otherwise the background is grown inward from the photo's edges, starting at the top corners'
+  // colour and stepping only between similar neighbours, so a wall that shades from light to dark
+  // (or carries a shadow) is still found, while the face, hair and clothes stop the growth.
+  else {
+    const d3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    const corners = [at(0, 0), at(N - 1, 0), at(0, 1), at(N - 1, 1)];
+    const bg = [0, 1, 2].map((k) => corners.reduce((s, c) => s + c[k], 0) / corners.length);
+    const queue = [];
+    for (let i = 0; i < N; i++)
+      for (const [x, y] of [[i, 0], [i, N - 1], [0, i], [N - 1, i]])
+        if (!isBg[y * N + x] && d3(at(x, y), bg) < 40) (isBg[y * N + x] = 1), queue.push([x, y]);
+    while (queue.length) {
+      const [x, y] = queue.pop();
+      for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
+        if (nx < 0 || ny < 0 || nx >= N || ny >= N || isBg[ny * N + nx]) continue;
+        const c = at(nx, ny);
+        const step = d3(c, at(x, y));
+        // A wall's shadow is still a neutral grey; skin is warm, and hair, beard and clothes are darker.
+        const lum = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+        const neutral = Math.max(...c) - Math.min(...c) < 14 && lum >= 95 && lum <= 232;
+        if ((step < 16 && d3(c, bg) < 75) || (neutral && step < 30)) (isBg[ny * N + nx] = 1), queue.push([nx, ny]);
+      }
     }
   }
   const cells = [];
@@ -531,9 +540,10 @@ async function photoLevels() {
       const lum = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
       cells.push({ x, y, bg: !!isBg[y * N + x], lum });
     }
-  // Spread the face across all seven shades by rank, darkest first.
+  // Spread the subject across all seven shades by rank, darkest first.
   const face = cells.filter((c) => !c.bg).sort((a, b) => a.lum - b.lum);
-  face.forEach((c, i) => (c.dark = 7 - Math.floor((i / face.length) * 7))); // 7 = darkest, 1 = lightest
+  // Pixels of the same brightness share a shade, so a flat area in a drawing stays one shade.
+  face.forEach((c, i) => (c.dark = i && c.lum === face[i - 1].lum ? face[i - 1].dark : 7 - Math.floor((i / face.length) * 7))); // 7 = darkest, 1 = lightest
   return { N, cells };
 }
 
@@ -543,8 +553,8 @@ async function header(theme, photo) {
   const t = theme;
   card.kf("pop", ...POP);
 
-  // Photo: 40x40 rounded squares. Light mode maps dark pixels to dark shades; dark mode flips it,
-  // so bright skin is bright on the dark card and the face still reads.
+  // Image (photo.file in config.json): a grid of dots. Light mode prints dark pixels as dark dots;
+  // dark mode flips it, so lit surfaces glow on the dark card and the shading still reads.
   const size = 352, x0 = 44, y0 = 34, cell = size / photo.N, sq = cell * 0.82;
   let px = "";
   for (const c of photo.cells) {

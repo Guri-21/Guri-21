@@ -4,12 +4,9 @@
   "role": "AI engineer and full-stack developer who builds AI products end to end",
   "location": "Chandigarh, India",
   "photo": {
-    "file": "profile/photo.jpg",
-    "crop": {
-      "left": 230,
-      "top": 0,
-      "size": 790
-    }
+    "file": "profile/art.png",
+    "crop": null,
+    "grid": 48
   },
   "about": [
     {
