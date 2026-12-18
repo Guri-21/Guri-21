@@ -1,0 +1,382 @@
+{
+  "username": "Guri-21",
+  "name": "GURNOOR",
+  "role": "AI engineer and full-stack developer who builds AI products end to end",
+  "location": "Chandigarh, India",
+  "photo": {
+    "file": "profile/photo.jpg",
+    "crop": {
+      "left": 230,
+      "top": 0,
+      "size": 790
+    }
+  },
+  "about": [
+    {
+      "message": "build MarketMind: an MCP agent that only quotes tool data",
+      "date": "now"
+    },
+    {
+      "message": "learn LLM systems: retrieval, tool calling and agents that show their work",
+      "date": "2026"
+    },
+    {
+      "message": "ship Samjha: a voice check in Hindi, Hinglish or English",
+      "date": "2026"
+    },
+    {
+      "message": "start B.E. Computer Science at Chitkara University",
+      "date": "2023"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Python",
+      "icon": "python"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "javascript"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "typescript"
+    },
+    {
+      "name": "Java",
+      "icon": "openjdk"
+    },
+    {
+      "name": "React",
+      "icon": "react"
+    },
+    {
+      "name": "Node.js",
+      "icon": "nodedotjs"
+    },
+    {
+      "name": "Express",
+      "icon": "express"
+    },
+    {
+      "name": "FastAPI",
+      "icon": "fastapi"
+    },
+    {
+      "name": "scikit-learn",
+      "icon": "scikitlearn"
+    },
+    {
+      "name": "pandas",
+      "icon": "pandas"
+    },
+    {
+      "name": "TensorFlow",
+      "icon": "tensorflow"
+    },
+    {
+      "name": "MongoDB",
+      "icon": "mongodb"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "postgresql"
+    },
+    {
+      "name": "Docker",
+      "icon": "docker"
+    },
+    {
+      "name": "Tailwind CSS",
+      "icon": "tailwindcss"
+    },
+    {
+      "name": "AWS",
+      "icon": "cloud"
+    }
+  ],
+  "projects": [
+    {
+      "name": "AutoML Studio",
+      "link": "https://github.com/Guri-21/AutoML-Studio-Customer-Retention-Intelligence",
+      "description": "Upload a CSV and get churn risk, anomalies and forecasts back, from seven ML pipelines that need no configuration.",
+      "language": "Python",
+      "tags": [
+        "machine learning",
+        "fastapi",
+        "react"
+      ]
+    },
+    {
+      "name": "ContractLens",
+      "link": "https://github.com/Guri-21/ContractLens",
+      "description": "AI contract review that cites its evidence, and refuses to guess when a document is missing.",
+      "language": "TypeScript",
+      "tags": [
+        "rag",
+        "fastapi",
+        "hackathon"
+      ]
+    },
+    {
+      "name": "Samjha",
+      "link": "https://github.com/Guri-21/Samjha",
+      "description": "A voice check that a customer actually understands what they just bought, in Hindi, Hinglish or English.",
+      "language": "JavaScript",
+      "tags": [
+        "voice",
+        "gemini",
+        "hackathon"
+      ]
+    },
+    {
+      "name": "InterPrep AI",
+      "link": "https://github.com/Guri-21/InterPrep---Interview-Preparation-Simulator",
+      "description": "Spoken mock interviews scored by an LLM that must answer in a strict schema.",
+      "language": "JavaScript",
+      "tags": [
+        "llm",
+        "react",
+        "node"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "name": "Portfolio",
+      "url": "https://gurnoor-bhogal.vercel.app",
+      "icon": "globe"
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com/Guri-21",
+      "icon": "github"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/gurnoor-p-s-bhogal-533818272",
+      "icon": "linkedin"
+    },
+    {
+      "name": "Email",
+      "url": "mailto:itsguri21@gmail.com",
+      "icon": "mail"
+    }
+  ],
+  "languages": {
+    "exclude": []
+  },
+  "style": "halftone",
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "muted": "#7A5E5A",
+      "squares": [
+        "#F1E2DD",
+        "#F7C6BF",
+        "#F08A80",
+        "#E1141A",
+        "#9A0B10"
+      ]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "muted": "#A98F8B",
+      "squares": [
+        "#24100F",
+        "#5A0D12",
+        "#9A1218",
+        "#E1141A",
+        "#FF5A5E"
+      ]
+    }
+  },
+  "styles": {
+    "constellation": {
+      "light": {
+        "card": "#F7F7FB",
+        "border": "#E1E2EC",
+        "text": "#12131A",
+        "muted": "#5B5E70",
+        "squares": [
+          "#E3E4EE",
+          "#B9B6F2",
+          "#7D78F0",
+          "#3F38E6",
+          "#1B14A8"
+        ]
+      },
+      "dark": {
+        "card": "#05060D",
+        "border": "#1B1D2C",
+        "text": "#ECEDF3",
+        "muted": "#A4A6B6",
+        "squares": [
+          "#1A1C2B",
+          "#3A3878",
+          "#6461D6",
+          "#9D98FF",
+          "#ECEAFF"
+        ]
+      }
+    },
+    "blueprint": {
+      "light": {
+        "card": "#F5F8FC",
+        "border": "#C9D7EA",
+        "text": "#0E2A47",
+        "muted": "#4E6683",
+        "squares": [
+          "#E4ECF6",
+          "#BCD0EA",
+          "#7FA6D8",
+          "#3B78C4",
+          "#0F4C9C"
+        ],
+        "line": "#2F68B0",
+        "grid": [
+          "#E6EDF6",
+          "#D3DFEE"
+        ]
+      },
+      "dark": {
+        "card": "#0A2D57",
+        "border": "#2B5A8C",
+        "text": "#F2F7FF",
+        "muted": "#A9C3E3",
+        "squares": [
+          "#123B6C",
+          "#24578F",
+          "#3F7BC0",
+          "#7FB0E8",
+          "#E8F2FF"
+        ],
+        "line": "#CFE3FA",
+        "grid": [
+          "#103564",
+          "#1A4478"
+        ]
+      }
+    },
+    "terminal": {
+      "light": {
+        "card": "#F4F7EF",
+        "border": "#CFDAC6",
+        "text": "#163A1F",
+        "muted": "#4F6B56",
+        "squares": [
+          "#E1E9D9",
+          "#A7CDA6",
+          "#5DAA69",
+          "#2B8040",
+          "#0E5520"
+        ]
+      },
+      "dark": {
+        "card": "#060B07",
+        "border": "#173020",
+        "text": "#C6F7CE",
+        "muted": "#73A880",
+        "squares": [
+          "#0F2414",
+          "#1C5A2A",
+          "#2C9A45",
+          "#46D966",
+          "#A6FFB6"
+        ]
+      }
+    },
+    "halftone": {
+      "light": {
+        "card": "#F3EEE3",
+        "border": "#DCD4C3",
+        "text": "#1A1A1A",
+        "muted": "#5E5A52",
+        "squares": [
+          "#E4DDCD",
+          "#B9B2A4",
+          "#7F7A70",
+          "#3E3B36",
+          "#121212"
+        ],
+        "spot": "#E0322B"
+      },
+      "dark": {
+        "card": "#121212",
+        "border": "#2A2A2A",
+        "text": "#F1ECE1",
+        "muted": "#A39E94",
+        "squares": [
+          "#262624",
+          "#55534E",
+          "#8E8A82",
+          "#C9C4B9",
+          "#F4EFE4"
+        ],
+        "spot": "#FF5A4E"
+      }
+    },
+    "editorial": {
+      "light": {
+        "card": "#FFFFFF",
+        "border": "#E6E6E6",
+        "text": "#111111",
+        "muted": "#6B6B6B",
+        "squares": [
+          "#F0F0F0",
+          "#CFCFCF",
+          "#9A9A9A",
+          "#555555",
+          "#111111"
+        ]
+      },
+      "dark": {
+        "card": "#0E0E0E",
+        "border": "#262626",
+        "text": "#F2F2F2",
+        "muted": "#9A9A9A",
+        "squares": [
+          "#1C1C1C",
+          "#3A3A3A",
+          "#6E6E6E",
+          "#B5B5B5",
+          "#F2F2F2"
+        ]
+      }
+    },
+    "voxel": {
+      "light": {
+        "card": "#F3F6F8",
+        "border": "#D9E1E7",
+        "text": "#102028",
+        "muted": "#5A6B75",
+        "squares": [
+          "#E2E9EE",
+          "#9ED8CF",
+          "#3FB8A6",
+          "#178C80",
+          "#0B5E57"
+        ],
+        "spot": "#F2A541"
+      },
+      "dark": {
+        "card": "#0B1417",
+        "border": "#1F3036",
+        "text": "#E8F3F2",
+        "muted": "#8FA9AA",
+        "squares": [
+          "#16262B",
+          "#1B5A55",
+          "#1F8A7E",
+          "#3CC7B3",
+          "#A8F5E7"
+        ],
+        "spot": "#FFB454"
+      }
+    }
+  }
+}
