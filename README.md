@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="GitHub stats: 156 commits, 2 pull requests, 0 issues, 1 stars, 18 repos" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="GitHub stats: 148 commits, 2 pull requests, 0 issues, 1 stars, 18 repos" width="49%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" alt="Languages across my public repos, by code size" width="49%"></picture>
 </p>
 
